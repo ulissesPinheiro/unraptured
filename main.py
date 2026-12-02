@@ -14,7 +14,7 @@ window.fullscreen = True
 window.vsync = True
 
 
-window.color = color.gray
+window.color = color.black 
 scene.fog_color = color.black
 scene.fog_density = 0.12
 
@@ -25,12 +25,7 @@ ps1 = PS1Renderer(
         height = 180
         )
 
-sewer = Entity(
-    model="assets/models/maps/sewer.glb",
-    position=(0, 0, 0),
-    scale=1,
-    collider="mesh",
-)
+sewer = Entity(model="assets/models/maps/sewer.glb")
 
 game = GameManager()
 
@@ -38,7 +33,7 @@ flashlight = SpotLight(
         parent=camera,
         position=(0,0,0),
         rotation=(0,0,0),
-        color=color.rgb(255,235,200)
+        color=color.rgba(1,1,1,0.3)
         )
 
 flashlight.fov = 55
@@ -55,6 +50,9 @@ player = Ursula(position_ref=player_spawn.getPos(render))
 
 player.on_hurt = game.on_player_hurt
 player.on_death = game.on_player_death
+
+sewer.flattenStrong()
+sewer.collider = "mesh"
 
 #cockroach = Cockroach(player_ref=player, position_ref=(0,0,-5)) 
 

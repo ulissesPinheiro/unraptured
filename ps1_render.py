@@ -6,7 +6,7 @@ SCREEN_SORT = 5
 
 class PS1Renderer:
 
-    def __init__(self, width=320, height=180, clear_color=color.gray):
+    def __init__(self, width=320, height=180, clear_color=color.black):
         self.width = width
         self.height = height
 
