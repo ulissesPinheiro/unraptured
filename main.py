@@ -7,6 +7,7 @@ from models.makarov_magazine import MakarovMagazine
 from game_manager import GameManager
 from ps1_render import PS1Renderer
 from level.zones import Zone
+from level.events import Event
 
 app = Ursina()
 
@@ -30,6 +31,9 @@ ps1 = PS1Renderer(
 sewer = Entity(model="assets/models/maps/sewer.glb")
 
 game = GameManager()
+
+# load events
+event = Event()
 
 
 # load itens 
@@ -101,7 +105,7 @@ def update():
         in_zone = zone.contains(player_actual_pos)
 
         if in_zone and not zone.inside:
-            print(f"Player dentro da zona: {zone.name}")
+           event.active(zone.name) 
 
         zone.inside = in_zone
 
