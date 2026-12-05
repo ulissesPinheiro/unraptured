@@ -6,6 +6,7 @@ from models.ursula import Ursula
 from models.makarov_magazine import MakarovMagazine
 from game_manager import GameManager
 from ps1_render import PS1Renderer
+from level.zones import Zone
 
 app = Ursina()
 
@@ -25,10 +26,13 @@ ps1 = PS1Renderer(
         height = 180
         )
 
+# load maps assests
 sewer = Entity(model="assets/models/maps/sewer.glb")
 
 game = GameManager()
 
+
+# load itens 
 flashlight = SpotLight(
         parent=camera,
         position=(0,0,0),
@@ -41,6 +45,7 @@ flashlight.range = 18
 flashlight.enabled = True
 render.setShaderAuto()
 
+# player spwan
 player_spawn = sewer.find("**/PlayerSpawn")
 
 if player_spawn.isEmpty():
@@ -51,10 +56,54 @@ player = Ursula(position_ref=player_spawn.getPos(render))
 player.on_hurt = game.on_player_hurt
 player.on_death = game.on_player_death
 
+MARKER_TYPES = {
+        "PlayerSpawn": "Spawn",
+        "Checkpoint_": "Checkpoint",
+        "Event_": "Event",
+        "Roach_": "Roach",
+        "Chagado_": "Chagado",
+        "AmmoSpawn_": "Ammo",
+        "Doc_": "Doc",
+        "Sound_": "Sound",
+        "BossGlimpse_": "BossGlimpse",
+} 
+
+markers = {}
+
+for np in sewer.findAllMatches("**"):
+    name = np.getName()
+    for prefix, kind in MARKER_TYPES.items():
+        if name.startswith(prefix):
+            markers.setdefault(kind, []).append(
+                    (name, np.getPos(render), np.getScale(render))
+            )
+            break
+
+zones = []
+
+for kind in ("Event", "Checkpoint"):
+    for name, pos, scale in markers.get(kind, []):
+        zones.append(Zone(name, pos, scale))
+
+print(f"{len(zones)} zonas criadas")
+
+for zon in zones:
+    print(f"Zone: {zon.name}")
+
 sewer.flattenStrong()
 sewer.collider = "mesh"
 
-#cockroach = Cockroach(player_ref=player, position_ref=(0,0,-5)) 
+
+def update():
+    player_actual_pos = player.getPos(render)
+
+    for zone in zones:
+        in_zone = zone.contains(player_actual_pos)
+
+        if in_zone and not zone.inside:
+            print(f"Player dentro da zona: {zone.name}")
+
+        zone.inside = in_zone
 
 def input(key):
     if key == 'r':
@@ -89,5 +138,9 @@ def input(key):
         ps1.toggle()
     if key == "f2":
        PS1Renderer.debug_regions() 
+    if key == "z":
+        player_pos = player.getPos(render)
+        in_zone = [z.name for z in zones if z.contains(player_pos)]
+        print(f"Urusula n {player_pos} -> zones: {in_zone}")
     
 app.run()
