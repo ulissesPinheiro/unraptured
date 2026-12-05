@@ -105,9 +105,10 @@ def update():
         in_zone = zone.contains(player_actual_pos)
 
         if in_zone and not zone.inside:
-           event.active(zone.name) 
+            if zone.name.startswith("Event_"):
+                zone.inside = in_zone
+                event.active(zone.name) 
 
-        zone.inside = in_zone
 
 def input(key):
     if key == 'r':
