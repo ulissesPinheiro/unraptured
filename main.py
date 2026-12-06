@@ -65,11 +65,11 @@ MARKER_TYPES = {
         "Checkpoint_": "Checkpoint",
         "Event_": "Event",
         "Roach_": "Roach",
-        "Chagado_": "Chagado",
-        "AmmoSpawn_": "Ammo",
+        "Chagado": "Chagado",
+        "AmmoSpawn": "Ammo",
         "Doc_": "Doc",
         "Sound_": "Sound",
-        "BossGlimpse_": "BossGlimpse",
+        "BossGlimpse": "BossGlimpse",
 } 
 
 markers = {}
@@ -106,8 +106,11 @@ def update():
 
         if in_zone and not zone.inside:
             if zone.name.startswith("Event_"):
+                print(f"Event: {zone.name}")
                 zone.inside = in_zone
                 event.active(zone.name) 
+
+        zone.inside = in_zone
 
 
 def input(key):
@@ -136,6 +139,10 @@ def input(key):
 
     if key == "right mouse down":
         player.aim()
+
+    if key == "b":
+        event.flags.add("box_opened")
+        print("flag box_opened ligada")
 
     if key == "left mouse down":
         player.shoot()
