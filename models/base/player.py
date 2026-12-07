@@ -53,10 +53,10 @@ class Player():
         if hit.hit and hasattr(hit.entity, "interact"):
             hit.entity.interact(self)
 
-    def addItemInventory(self, slot, amount):
+    def add_item_inventory(self, slot, amount):
         self.inventory[slot] += amount
 
-    def removeItemInventory(self, slot, amount):
+    def remove_item_inventory(self, slot, amount):
         self.inventory[slot] -= amount
         if self.inventory[slot] < 0:
             self.inventory[slot] = 0

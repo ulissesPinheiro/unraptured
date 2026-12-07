@@ -23,6 +23,6 @@ class AmmoItem(Entity, Item):
 
 
     def interact(self, player):
-        player.addItemInventory(slot=self.slot, amount=self.amount)
+        player.add_item_inventory(slot=self.slot, amount=self.amount)
         pring(f"Get {self.labal} x{self.amount}. in place: {self.slot}")
         destroy(self)

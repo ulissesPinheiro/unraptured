@@ -5,31 +5,31 @@ class Magazine():
         self.quantity = quantity 
         self.max_ammo = max_ammo 
 
-    def addAmmo(self, amount):
-        if not self.isFull():
+    def add_ammo(self, amount):
+        if not self.is_full():
             if amount <= self.max_ammo:
                 self.quantity += amount 
-                self.printQuantity()
+                self.print_quantity()
 
-    def removeAmmo(self):
-        if not self.isEmpty():
+    def remove_ammo(self):
+        if not self.is_empty():
             self.quantity -= 1
-            self.printQuantity()
+            self.print_quantity()
 
-    def hasAmmo(self):
+    def has_ammo(self):
         if self.quantity == 0:
             return False
         elif self.quantity > 0:
             return True
 
-    def isFull(self):
+    def is_full(self):
         if self.quantity == self.max_ammo:
             return True
 
-    def isEmpty(self):
+    def is_empty(self):
         if self.quantity == 0:
             return True
 
-    def printQuantity(self):
+    def print_quantity(self):
         print(f"Ammo: {self.quantity}")
 

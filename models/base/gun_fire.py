@@ -7,8 +7,8 @@ class GunFire():
 
 
     def _feed(self):
-        if self.magazine is not None and not self.magazine.isEmpty():
-            self.magazine.removeAmmo()
+        if self.magazine is not None and not self.magazine.is_empty():
+            self.magazine.remove_ammo()
             self.chambered = True
         else:
             self.chambered = False
@@ -26,23 +26,23 @@ class GunFire():
         return True
         
 
-    def addMagazine(self, magazine):
+    def add_magazine(self, magazine):
         self.magazine = magazine
 
-    def removeMagazine(self):
-        bullets = self.getQuantityMagazineBullets()
+    def remove_magazine(self):
+        bullets = self.get_quantity_magazine_bullets()
         self.magazine = None
         return bullets
 
-    def hasBulletChamber(self):
+    def has_bullet_chamber(self):
         return self.chambered
    
-    def printHasBulletChamber(self):
-        print(f"Bullet in chumber: {self.hasBulletChamber()}")
+    def print_has_bullet_chamber(self):
+        print(f"Bullet in chumber: {self.has_bullet_chamber()}")
 
-    def getQuantityMagazineBullets(self):
+    def get_quantity_magazine_bullets(self):
         return self.magazine.quantity if self.magazine else 0
 
-    def printQuantityMagazine(self):
-        self.magazine.printQuantity()
+    def print_quantity_magazine(self):
+        self.magazine.print_quantity()
 

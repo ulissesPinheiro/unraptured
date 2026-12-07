@@ -152,24 +152,24 @@ game.on_restart = respawn
 
 def input(key):
     if key == 'r':
-        player.manualRack()
+        player.manual_rack()
 
     if key == 'p':
         print(f"Position player status: {player.position}")
 
     if key == 'q':
         print("Mag change")
-        player.changeMagazine()
+        player.change_magazine()
 
     if key == 'c':
         print("Check chamber")
-        player.checkChumber()
+        player.check_chumber()
 
     if key == 'right mouse down':
         player.aim()
 
     if key == 'x':
-        player.checkMagazine()
+        player.check_magazine()
 
     if key == "e":
         player.interact()

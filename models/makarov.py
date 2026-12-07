@@ -150,27 +150,27 @@ class Makarov(GunFire):
         self.change_state(GunState.RACKING)
         return True
 
-    def changeMagazine(self, magazine):
+    def change_magazine(self, magazine):
         if not self.can("reload"):
             return False
-        GunFire.addMagazine(self, magazine=magazine)
+        GunFire.add_magazine(self, magazine=magazine)
         self.change_state(GunState.RELOADING)
         return True
 
-    def removeMagazine(self):
-        return GunFire.removeMagazine(self)
+    def remove_magazine(self):
+        return GunFire.remove_magazine(self)
 
-    def checkChumber(self):
+    def check_chumber(self):
         if not self.can("inspect"):
             return False
-        GunFire.printHasBulletChamber(self)
+        GunFire.print_has_bullet_chamber(self)
         self.change_state(GunState.INSPECTING, anim_override="chamber")
         return True
 
-    def checkMagazine(self):
+    def check_magazine(self):
         if not self.can("inspect"):
             return False
-        GunFire.printQuantityMagazine(self)
+        GunFire.print_quantity_magazine(self)
         self.change_state(GunState.INSPECTING, anim_override="check_magazine")
         return True
 

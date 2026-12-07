@@ -21,7 +21,7 @@ class Ursula(FirstPersonController, Player):
         self.camera_pivot.y = 1.6
         Player.__init__(self)
         makarov_magazine = MakarovMagazine()
-        makarov_magazine.addAmmo(amount=8)
+        makarov_magazine.add_ammo(amount=8)
         makarov = Makarov(magazine=makarov_magazine)
        
         # inventory
@@ -51,15 +51,15 @@ class Ursula(FirstPersonController, Player):
         else:
             camera.y = lerp(camera.y, 0, time.dt * 10)
 
-    def manualRack(self):
+    def manual_rack(self):
         self.weapon_gun_fire.rack()
 
     def shoot(self):
         hit = self.weapon_gun_fire.shoot(ignore=(self,))
         if hit is not None:
-            self.weapon_gun_fire.printQuantityMagazine()
+            self.weapon_gun_fire.print_quantity_magazine()
         
-    def changeMagazine(self):
+    def change_magazine(self):
         gun = self.weapon_gun_fire
 
         if not gun.can("reload"):
@@ -67,16 +67,16 @@ class Ursula(FirstPersonController, Player):
 
         new_mag = MakarovMagazine()
         to_load = min(self.inventory[0], new_mag.max_ammo)
-        new_mag.addAmmo(amount=to_load)
-        self.removeItemInventory(slot=0, amount=new_mag.max_ammo)
-        self.addItemInventory(slot=0, amount=gun.removeMagazine())
-        gun.changeMagazine(magazine=new_mag)
+        new_mag.add_ammo(amount=to_load)
+        self.remove_item_inventory(slot=0, amount=new_mag.max_ammo)
+        self.add_item_inventory(slot=0, amount=gun.remove_magazine())
+        gun.change_magazine(magazine=new_mag)
 
-    def checkChumber(self):
-        self.weapon_gun_fire.checkChumber() 
+    def check_chumber(self):
+        self.weapon_gun_fire.check_chumber() 
 
-    def checkMagazine(self):
-        self.weapon_gun_fire.checkMagazine()
+    def check_magazine(self):
+        self.weapon_gun_fire.check_magazine()
 
     def aim(self):
         self.weapon_gun_fire.aim()
