@@ -8,6 +8,7 @@ class GameManager(Entity):
         super().__init__()
 
         self.is_game_over = False
+        self.on_restart = None
 
         self.hurt_flash = Entity(parent=camera.ui, model="quad",
                              scale=(window.aspect_ratio, 1),
@@ -38,17 +39,21 @@ class GameManager(Entity):
         self.is_game_over = True
         self.dark.enabled = True
         self.dark.fade_in(value=0.85, duration=1.5)
-        invoke(self.__show_text, delay=1.0)
+        invoke(self._show_text, delay=1.0)
 
     def _show_text(self):
         self.title.enabled = True
-        self.hint.enabbled = True
+        self.hint.enabled = True
+
+    def hide_game_over(self):
+        self.is_game_over = False
+        self.dark.enabled = False
+        self.title.enabled = False
+        self.hint.enabled = False
 
     def input(self, key):
         if self.is_game_over and key == "enter":
-            self.restart()
-
-
-    def restart(self):
-        os.execl(sys.executable, sys.executable, *sys.argv)
+            self.hide_game_over()
+            if self.on_restart:
+                self.on_restart()
 

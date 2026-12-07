@@ -97,21 +97,58 @@ for zon in zones:
 sewer.flattenStrong()
 sewer.collider = "mesh"
 
+checkpoint_pos = player.getPos(render)
+checkpoint_h = player.getH(render)
+
+MIN_AMMO = 3
+
+def save_checkpoint(zone_name):
+    global checkpoint_pos, checkpoint_h
+    checkpoint_pos = player.getPos(render)
+    checkpoint_h = player.getH(render)
+    print(f"Checkpoint save")
+    print_on_screen("Progresso salvo.", position=(0,-0.4), origin=(0,0), duration=2)
 
 def update():
+    if player.dead:
+        return
+
     player_actual_pos = player.getPos(render)
 
     for zone in zones:
         in_zone = zone.contains(player_actual_pos)
 
         if in_zone and not zone.inside:
+            
             if zone.name.startswith("Event_"):
                 print(f"Event: {zone.name}")
                 zone.inside = in_zone
                 event.active(zone.name) 
+            elif zone.name.startswith("Checkpoint_"):
+                save_checkpoint(zone.name)
 
         zone.inside = in_zone
 
+def respawn():
+    player.setPos(render, checkpoint_pos)
+    player.setH(render, checkpoint_h)
+    player.hp = 100
+    player.dead = False
+
+    mouse.locked = True
+
+    gun = player.weapon_gun_fire
+    in_magazine = gun.magazine.quantity if gun.magazine else 0
+
+    total = in_magazine + player.inventory[0]
+
+    if total < MIN_AMMO:
+        player.inventory[0] += MIN_AMMO - total 
+
+    print("Player respawn!")
+
+
+game.on_restart = respawn
 
 def input(key):
     if key == 'r':
@@ -146,10 +183,16 @@ def input(key):
 
     if key == "left mouse down":
         player.shoot()
+
     if key == "f1":
         ps1.toggle()
+
     if key == "f2":
        PS1Renderer.debug_regions() 
+
+    if key == "k":
+        player.take_damage(1000)
+
     if key == "z":
         player_pos = player.getPos(render)
         in_zone = [z.name for z in zones if z.contains(player_pos)]

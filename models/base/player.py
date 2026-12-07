@@ -16,7 +16,7 @@ class Player():
         self.weapon_gun_fire = None
         self.weapon_melee =  None
         self.inventory = [0] 
-        self.death = False
+        self.dead = False
 
         self.on_hurt = None
         self.on_death = None
@@ -24,8 +24,8 @@ class Player():
     def update(self):
         print(f"Update state")
 
-    def takeDamage(self, amount):
-        if self.death:
+    def take_damage(self, amount):
+        if self.dead:
             return
 
         self.hp = max(0, self.hp - amount)
@@ -39,7 +39,7 @@ class Player():
             self.die()
 
     def die(self):
-        self.death = True
+        self.dead = True
         mouse.locked = False
         if self.on_death:
             self.on_death(self)
