@@ -8,6 +8,7 @@ from game_manager import GameManager
 from ps1_render import PS1Renderer
 from level.zones import Zone
 from level.events import Event
+from actions.ammo_pickup import AmmoPickup
 
 app = Ursina()
 
@@ -93,6 +94,10 @@ print(f"{len(zones)} zonas criadas")
 
 for zon in zones:
     print(f"Zone: {zon.name}")
+
+for name, pos, scale in markers.get("Ammo", []):
+    print(f"Ammor item {name} pos: {pos}")
+    AmmoPickup(position_ref=pos)
 
 sewer.flattenStrong()
 sewer.collider = "mesh"

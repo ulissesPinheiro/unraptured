@@ -5,7 +5,7 @@ MAX_HP=100
 SPEED=2
 JUMP_HEIGHT=0 # no jump
 MAX_ITEM_INVENTORY=3
-INTERACT_DISTANCE=1
+INTERACT_DISTANCE=2
 
 class Player():
     def __init__(self):
@@ -54,7 +54,10 @@ class Player():
             hit.entity.interact(self)
 
     def add_item_inventory(self, slot, amount):
+        if amount < 0:
+            return False
         self.inventory[slot] += amount
+        return True
 
     def remove_item_inventory(self, slot, amount):
         self.inventory[slot] -= amount
