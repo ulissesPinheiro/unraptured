@@ -8,7 +8,9 @@ from game_manager import GameManager
 from ps1_render import PS1Renderer
 from level.zones import Zone
 from level.events import Event
+from level.texts import DOCUMENTS
 from actions.ammo_pickup import AmmoPickup
+from actions.document_pickup import DocumentPickup
 
 app = Ursina()
 
@@ -98,6 +100,11 @@ for zon in zones:
 for name, pos, scale in markers.get("Ammo", []):
     print(f"Ammor item {name} pos: {pos}")
     AmmoPickup(position_ref=pos)
+
+for name, pos, scale in markers.get("Doc", []):
+    title, body = DOCUMENTS.get(name, (name, "(Texto ainda não escrito)"))
+    DocumentPickup(position_ref=pos, title=title, body=body, ui=game)
+    print(f"Doc {name}")
 
 sewer.flattenStrong()
 sewer.collider = "mesh"

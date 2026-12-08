@@ -19,7 +19,7 @@ class AmmoPickup(Entity):
 
     def interact(self, player):
         if player.add_item_inventory(0, self.amount):
-            print_on_screen(f"OOohh {self.amount} ammo", position=(0, -0.4), origin=(0,0), duration=5)
+            print_on_screen(f"Ammo {self.amount}", position=(0, -0.4), origin=(0,0), duration=5)
             destroy(self)
         else:
-            print_on_screen(f"Fuck trash", position=(0, -0.4), origin=(0,0), duration=5)
+            print_on_screen(f"Nothing", position=(0, -0.4), origin=(0,0), duration=5)
