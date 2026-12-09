@@ -2,7 +2,7 @@ from models.base.magazine import Magazine
 
 MAX_AMMO = 8
 
-class MakarovMagazine(Magazine):
+class PistolMagazine(Magazine):
     def __init__(self):
         super().__init__(
                     quantity = 0,

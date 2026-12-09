@@ -33,7 +33,7 @@ DOCUMENTS = {
         "também não. Nem a da mulher que veio pedir água.\n\n"
         "Vou continuar tentando. Mão por mão. Testa por testa. "
         "Uma delas vai abrir.\n\n"
-        "Minha pele está escura até o cotovelo. Ontem esqueci o nome da "
+        "Minha pele está escura até o cotovelo. Eu te amo filha...minha filha\n\n"
         "minha filha. Hoje lembrei. Amanhã não sei.\n\n"
         "Se alguém ler isso: não abra a porta da galeria.\n",
     ),

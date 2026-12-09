@@ -47,7 +47,7 @@ ALLOWED = {
 AIM_STATES = {GunState.AIM_IN, GunState.AIMING, GunState.SHOOTING}
 
 
-class Makarov(GunFire):
+class Pistol(GunFire):
     def __init__(self, magazine):
         super().__init__(magazine=magazine)
         self.name = "Makarov"

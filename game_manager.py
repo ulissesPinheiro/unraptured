@@ -71,9 +71,9 @@ class GameManager(Entity):
         self.hurt_flash.alpha = 0.45
         self.hurt_flash.fade_out(duration=0.4)
 
-    @property
-    def busy(self):
-        return self.reading or pytime.time() - self.closed_at < 0.2
+    # @property
+    # def busy(self):
+    #     return self.reading or pytime.time() = self.closed_at < 0.2
 
     def on_player_death(self, player):
         self.is_game_over = True
@@ -92,10 +92,10 @@ class GameManager(Entity):
         self.hint.enabled = False
 
     def input(self, key):
-        if self.reading and key == "e":
-            if pytime.time() - self.opened_at > 0.2:
-                self.close_document()
-            return
+        # if self.reading and key == "e":
+        #     if pytime.time() - self.opened_at > 0.2:
+        #         self.close_document
+        #     return
         
         if self.is_game_over and key == "enter":
             self.hide_game_over()

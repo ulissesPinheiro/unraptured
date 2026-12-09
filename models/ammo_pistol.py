@@ -14,9 +14,9 @@ class AmmoItem(Entity, Item):
                     collider="box"
                 )
 
-        self.label = 'Ammo 9mm'
+        self.label = 'Ammo Pistol'
         self.slot = 0
-        self.name = '9mm'
+        self.name = 'Ammo Pistol'
 
     def update(self):
         self.rotation_z += 60 * time.dt

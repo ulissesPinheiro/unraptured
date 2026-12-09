@@ -3,7 +3,7 @@ from ursina.prefabs.first_person_controller import FirstPersonController
 from ursina.shaders import lit_with_shadows_shader
 from models.cockroach import Cockroach
 from models.ursula import Ursula
-from models.makarov_magazine import MakarovMagazine
+from models.pistol_magazine import PistolMagazine
 from game_manager import GameManager
 from ps1_render import PS1Renderer
 from level.zones import Zone
@@ -11,6 +11,7 @@ from level.events import Event
 from level.texts import DOCUMENTS
 from actions.ammo_pickup import AmmoPickup
 from actions.document_pickup import DocumentPickup
+
 
 app = Ursina()
 
@@ -103,7 +104,7 @@ for name, pos, scale in markers.get("Ammo", []):
 
 for name, pos, scale in markers.get("Doc", []):
     title, body = DOCUMENTS.get(name, (name, "(Texto ainda não escrito)"))
-    DocumentPickup(position_ref=pos, title=title, body=body, ui=game)
+    DocumentPickup(position_ref=pos, title=title, body=body)
     print(f"Doc {name}")
 
 sewer.flattenStrong()

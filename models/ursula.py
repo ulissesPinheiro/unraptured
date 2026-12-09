@@ -2,8 +2,8 @@ from ursina import *
 from models.base.player import Player
 from ursina.prefabs.first_person_controller import FirstPersonController
 from direct.actor.Actor import Actor
-from models.makarov import Makarov
-from models.makarov_magazine import MakarovMagazine
+from models.pistol import Pistol
+from models.pistol_magazine import PistolMagazine
 import time as pytime
 
 SPEED=2
@@ -20,9 +20,9 @@ class Ursula(FirstPersonController, Player):
         )
         self.camera_pivot.y = 1.6
         Player.__init__(self)
-        makarov_magazine = MakarovMagazine()
-        makarov_magazine.add_ammo(amount=8)
-        makarov = Makarov(magazine=makarov_magazine)
+        pistol_magazine = PistolMagazine()
+        pistol_magazine.add_ammo(amount=8)
+        pistol = Pistol(magazine=pistol_magazine)
        
         # inventory
         self.inventory[0] = 16
@@ -32,7 +32,7 @@ class Ursula(FirstPersonController, Player):
         self.sway_speed = 3.0
         self.sway_amount = 0.5
 
-        self.weapon_gun_fire = makarov 
+        self.weapon_gun_fire = pistol 
 
         if self.weapon_gun_fire:
             self.weapon_gun_fire.idle()
@@ -65,7 +65,7 @@ class Ursula(FirstPersonController, Player):
         if not gun.can("reload"):
             return
 
-        new_mag = MakarovMagazine()
+        new_mag = PistolMagazine()
         to_load = min(self.inventory[0], new_mag.max_ammo)
         new_mag.add_ammo(amount=to_load)
         self.remove_item_inventory(slot=0, amount=new_mag.max_ammo)

@@ -1,7 +1,8 @@
 from ursina import *
+from models.base.document import Document
 
 class DocumentPickup(Entity):
-    def __init__(self, position_ref, title, body, ui):
+    def __init__(self, position_ref, title, body):
         super().__init__(
                 model="quad", 
                 scale=(0.21, 0.297), 
@@ -12,11 +13,9 @@ class DocumentPickup(Entity):
         )
 
         self.y += 0.05
-        self.ui = ui
-        self.title = title
-        self.body = body
         self.collider = BoxCollider(self, center=Vec3(0,0,0), size=Vec3(1.6, 1.6, 0.5))
+        self.document = Document(title, body)
 
     def interact(self, player):
-        self.ui.show_document(self.title, self.body)
+        self.document.show_document()
 
