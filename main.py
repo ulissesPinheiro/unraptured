@@ -101,10 +101,10 @@ for zon in zones:
 for name, pos, scale in markers.get("Ammo", []):
     print(f"Ammor item {name} pos: {pos}")
     AmmoPickup(position_ref=pos)
-
+documents = []
 for name, pos, scale in markers.get("Doc", []):
     title, body = DOCUMENTS.get(name, (name, "(Texto ainda não escrito)"))
-    DocumentPickup(position_ref=pos, title=title, body=body)
+    documents.append(DocumentPickup(position_ref=pos, title=title, body=body))
     print(f"Doc {name}")
 
 sewer.flattenStrong()
@@ -186,6 +186,12 @@ def input(key):
 
     if key == "e":
         player.interact()
+
+    if key == "escape":
+        print(f"Key pressed: {key}")
+        for document_pickup in documents:
+            if document_pickup.document.still_open():
+                document_pickup.document.close_document()
 
     if key == "right mouse down":
         player.aim()

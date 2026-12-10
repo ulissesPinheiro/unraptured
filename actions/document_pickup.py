@@ -18,4 +18,3 @@ class DocumentPickup(Entity):
 
     def interact(self, player):
         self.document.show_document()
-
