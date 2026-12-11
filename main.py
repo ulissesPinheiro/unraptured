@@ -9,6 +9,7 @@ from ps1_render import PS1Renderer
 from level.zones import Zone
 from level.events import Event
 from level.texts import DOCUMENTS
+from level.ambient_sound import AmbientSound
 from actions.ammo_pickup import AmmoPickup
 from actions.document_pickup import DocumentPickup
 
@@ -88,24 +89,27 @@ for np in sewer.findAllMatches("**"):
             break
 
 zones = []
+documents = []
+sounds = []
 
+# loading events and checkpoint
 for kind in ("Event", "Checkpoint"):
     for name, pos, scale in markers.get(kind, []):
         zones.append(Zone(name, pos, scale))
 
-print(f"{len(zones)} zonas criadas")
-
-for zon in zones:
-    print(f"Zone: {zon.name}")
-
+# loading ammo
 for name, pos, scale in markers.get("Ammo", []):
-    print(f"Ammor item {name} pos: {pos}")
     AmmoPickup(position_ref=pos)
-documents = []
+
+# loading documents
 for name, pos, scale in markers.get("Doc", []):
     title, body = DOCUMENTS.get(name, (name, "(Texto ainda não escrito)"))
     documents.append(DocumentPickup(position_ref=pos, title=title, body=body))
-    print(f"Doc {name}")
+
+# loading sounds
+for name, pos, scale in markers.get("Sound", []):
+    print(f"Debug sound: {name}")
+    sounds.append(AmbientSound(marker=name, position=pos, radius=scale.x))
 
 sewer.flattenStrong()
 sewer.collider = "mesh"
