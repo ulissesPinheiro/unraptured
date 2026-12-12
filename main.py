@@ -3,6 +3,7 @@ from ursina.prefabs.first_person_controller import FirstPersonController
 from ursina.shaders import lit_with_shadows_shader
 from models.cockroach import Cockroach
 from models.ursula import Ursula
+from models.base.document import Document
 from models.pistol_magazine import PistolMagazine
 from game_manager import GameManager
 from ps1_render import PS1Renderer
@@ -12,6 +13,7 @@ from level.texts import DOCUMENTS
 from level.ambient_sound import AmbientSound
 from actions.ammo_pickup import AmmoPickup
 from actions.document_pickup import DocumentPickup
+from actions.exodus_box import ExodusBox
 
 
 app = Ursina()
@@ -75,6 +77,7 @@ MARKER_TYPES = {
         "Doc_": "Doc",
         "Sound_": "Sound",
         "BossGlimpse": "BossGlimpse",
+        "ExodusBox": "Box"
 } 
 
 markers = {}
@@ -104,11 +107,18 @@ for name, pos, scale in markers.get("Ammo", []):
 # loading documents
 for name, pos, scale in markers.get("Doc", []):
     title, body = DOCUMENTS.get(name, (name, "(Texto ainda não escrito)"))
-    documents.append(DocumentPickup(position_ref=pos, title=title, body=body))
+    documents.append(DocumentPickup(position_ref=pos, title=title, body=body).document)
+
+# exodus box
+
+for name, pos, scale in markers.get("Box", []):
+    title, body = DOCUMENTS.get(name, (name, "(Documento da caixa não definido)"))
+    doc = Document(title=title, body=body)
+    documents.append(doc)
+    ExodusBox(position_ref=pos, events=event, document=doc)
 
 # loading sounds
 for name, pos, scale in markers.get("Sound", []):
-    print(f"Debug sound: {name}")
     sounds.append(AmbientSound(marker=name, position=pos, radius=scale.x))
 
 sewer.flattenStrong()
@@ -119,11 +129,11 @@ checkpoint_h = player.getH(render)
 
 MIN_AMMO = 3
 
+
 def save_checkpoint(zone_name):
     global checkpoint_pos, checkpoint_h
     checkpoint_pos = player.getPos(render)
     checkpoint_h = player.getH(render)
-    print(f"Checkpoint save")
     print_on_screen("Progresso salvo.", position=(0,-0.4), origin=(0,0), duration=2)
 
 def update():
@@ -136,14 +146,10 @@ def update():
         in_zone = zone.contains(player_actual_pos)
 
         if in_zone and not zone.inside:
-            
             if zone.name.startswith("Event_"):
-                print(f"Event: {zone.name}")
-                zone.inside = in_zone
                 event.active(zone.name) 
             elif zone.name.startswith("Checkpoint_"):
                 save_checkpoint(zone.name)
-
         zone.inside = in_zone
 
 def respawn():
@@ -189,20 +195,11 @@ def input(key):
         player.check_magazine()
 
     if key == "e":
-        player.interact()
-
-    if key == "escape":
-        print(f"Key pressed: {key}")
-        for document_pickup in documents:
-            if document_pickup.document.still_open():
-                document_pickup.document.close_document()
+        if not any(doc.still_open() for doc in documents):
+            player.interact()
 
     if key == "right mouse down":
         player.aim()
-
-    if key == "b":
-        event.flags.add("box_opened")
-        print("flag box_opened ligada")
 
     if key == "left mouse down":
         player.shoot()

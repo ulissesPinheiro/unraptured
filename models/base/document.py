@@ -1,6 +1,5 @@
 from ursina import *
 import time as pytime
-from key_map import KeyMap
 
 class Document(Entity):
     def __init__(self, title, body):
@@ -9,9 +8,10 @@ class Document(Entity):
                 model="quad",
                 scale=(0.95, 0.8),
                 color=color.black,
-                z=-4, enabled=False
+                z=-4,
+                enabled=False,
+                ignore_paused=True,
         )
-        key_map = KeyMap()
 
         self.title = title
         self.body = body 
@@ -30,6 +30,7 @@ class Document(Entity):
         self.doc_body.enabled = True
         self.enabled = True
         self.opened_at = pytime.time()
+        application.pause()
 
     def close_document(self):
         self.reading = False
@@ -37,6 +38,11 @@ class Document(Entity):
         self.doc_body.enabled = False
         self.enabled = False
         self.closed_at = pytime.time()
+        application.resume()
 
     def still_open(self):
         return self.reading or pytime.time() - self.closed_at < 0.2
+
+    def input(self, key):
+        if key in ("escape", "e") and pytime.time() - self.opened_at > 0.2:
+            self.close_document()

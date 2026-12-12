@@ -37,4 +37,21 @@ DOCUMENTS = {
         "minha filha. Hoje lembrei. Amanhã não sei.\n\n"
         "Se alguém ler isso: não abra a porta da galeria.\n",
     ),
+   "ExodusBox": (
+        "Caixa do Êxodo",
+        "Dentro: uma chave com a etiqueta \"SAÍDA N.\", uma ampola de líquido "
+        "ciano e uma folha datilografada.\n"
+        "\n"
+        "PROJETO ÊXODO - GUIA DE DISTRIBUIÇÃO\n"
+        "Classificação: SECRETO          Data: 19/11/1982\n"
+        "\n"
+        "Transferência do estoque remanescente após o incidente.\n"
+        "Item: estabilizador de fase, ampolas EX-7. Lote: 400 unidades.\n"
+        "Destino: Posto de Registro RNU nº 114, Paróquia de São Judas Tadeu.\n"
+        "Recebimento: Irmã Celeste.\n"
+        "Aplicar somente em portadores de registro oficial com sinais de "
+        "rejeição da tinta.\n"
+        "\n"
+        "Minha mão abriu essa fechadura. Eu nunca vi essa caixa na vida.",
+   ), 
 }

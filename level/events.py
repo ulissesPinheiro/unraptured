@@ -24,7 +24,7 @@ class Event():
         print_on_screen("O chão tremeu. De novo.", position=(0, -0.4), origin=(0,0), duration=5)
 
     def event_boss_glimpse(self):
-        if "box_opened" not in self.flags:
+        if "exodus_box_opend" not in self.flags:
             return False
         print_on_screen("(um vulto enorme no fundo da galeria)", position=(0, -0.4), origin=(0,0), duration=5)
         return True
