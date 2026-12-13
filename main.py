@@ -3,17 +3,16 @@ from ursina.prefabs.first_person_controller import FirstPersonController
 from ursina.shaders import lit_with_shadows_shader
 from models.cockroach import Cockroach
 from models.ursula import Ursula
-from models.base.document import Document
+from models.ruth_document import RuthDocument
+from models.ammo_pistol import AmmoPistol
 from models.pistol_magazine import PistolMagazine
+from models.exodus_box import ExodusBox
 from game_manager import GameManager
 from ps1_render import PS1Renderer
 from level.zones import Zone
 from level.events import Event
 from level.texts import DOCUMENTS
 from level.ambient_sound import AmbientSound
-from actions.ammo_pickup import AmmoPickup
-from actions.document_pickup import DocumentPickup
-from actions.exodus_box import ExodusBox
 
 
 app = Ursina()
@@ -102,18 +101,18 @@ for kind in ("Event", "Checkpoint"):
 
 # loading ammo
 for name, pos, scale in markers.get("Ammo", []):
-    AmmoPickup(position_ref=pos)
+    AmmoPistol(position_ref=pos)
 
 # loading documents
 for name, pos, scale in markers.get("Doc", []):
     title, body = DOCUMENTS.get(name, (name, "(Texto ainda não escrito)"))
-    documents.append(DocumentPickup(position_ref=pos, title=title, body=body).document)
+    documents.append(RuthDocument(position_ref=pos, title=title, body=body))
 
 # exodus box
-
 for name, pos, scale in markers.get("Box", []):
     title, body = DOCUMENTS.get(name, (name, "(Documento da caixa não definido)"))
-    doc = Document(title=title, body=body)
+    doc = RuthDocument(position_ref=pos, title=title, body=body)
+    doc.y += 0.3 
     documents.append(doc)
     ExodusBox(position_ref=pos, events=event, document=doc)
 
@@ -129,7 +128,6 @@ checkpoint_h = player.getH(render)
 
 MIN_AMMO = 3
 
-
 def save_checkpoint(zone_name):
     global checkpoint_pos, checkpoint_h
     checkpoint_pos = player.getPos(render)
@@ -144,7 +142,6 @@ def update():
 
     for zone in zones:
         in_zone = zone.contains(player_actual_pos)
-
         if in_zone and not zone.inside:
             if zone.name.startswith("Event_"):
                 event.active(zone.name) 

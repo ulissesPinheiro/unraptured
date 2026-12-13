@@ -5,24 +5,28 @@ import time as pytime
 
 MODEL="cube"
 
-class AmmoItem(Entity, Item):
-    def __init__(self, position_ref, amount=8, model_ref=MODEL)
-        Entity.__init__(
+class AmmoPistol(Entity, Item):
+    def __init__(self, position_ref, amount=8, slot=0, model_ref=MODEL):
+        Entity.__init__(self,
                     model=model_ref,
                     position=position_ref,
-                    scale=1,
+                    color=color.yellow,
+                    scale=0.2,
                     collider="box"
                 )
 
         self.label = 'Ammo Pistol'
-        self.slot = 0
         self.name = 'Ammo Pistol'
+        self.slot = slot
+        self.amount = amount
+        self.y += 0.5
 
     def update(self):
-        self.rotation_z += 60 * time.dt
-
+        self.rotation_y += 60 * time.dt
 
     def interact(self, player):
-        player.add_item_inventory(slot=self.slot, amount=self.amount)
-        pring(f"Get {self.labal} x{self.amount}. in place: {self.slot}")
-        destroy(self)
+        if player.add_item_inventory(slot=self.slot, amount=self.amount):
+            print_on_screen(f"Ammo {self.amount}", position=(0, -0.4), origin=(0,0), duration=5)
+            destroy(self)
+        else:
+            print_on_screen(f"Nothing", position=(0, -0.4), origin=(0,0), duration=5)

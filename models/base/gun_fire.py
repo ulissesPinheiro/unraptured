@@ -5,7 +5,6 @@ class GunFire():
         self.magazine = magazine 
         self.chambered = False 
 
-
     def _feed(self):
         if self.magazine is not None and not self.magazine.is_empty():
             self.magazine.remove_ammo()
@@ -16,7 +15,6 @@ class GunFire():
     def rack(self):
         self._feed()
 
-
     def shoot(self):
         if not self.chambered:
             return False
@@ -24,7 +22,6 @@ class GunFire():
         self.chambered = False
         self._feed()
         return True
-        
 
     def add_magazine(self, magazine):
         self.magazine = magazine
@@ -45,4 +42,3 @@ class GunFire():
 
     def print_quantity_magazine(self):
         self.magazine.print_quantity()
-
