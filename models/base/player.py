@@ -20,6 +20,7 @@ class Player():
 
         self.on_hurt = None
         self.on_death = None
+        self.key_items = set()
 
     def update(self):
         print(f"Update state")
@@ -64,3 +65,10 @@ class Player():
         if self.inventory[slot] < 0:
             self.inventory[slot] = 0
 
+    def printInvetoryList(self):
+        if not self.key_items:
+            print("Bag is Empty")
+            return
+        for key in self.key_items:
+            print(f"Keys in bag: {key}")
+         

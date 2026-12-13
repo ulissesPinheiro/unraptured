@@ -2,7 +2,7 @@ from ursina import *
 
 
 class Event():
-
+    EXODUS_BOX_OPEND="exodus_box_opend"
     def __init__(self):
         self.events = {
             "Event_Radio": self.event_radio,
@@ -24,7 +24,7 @@ class Event():
         print_on_screen("O chão tremeu. De novo.", position=(0, -0.4), origin=(0,0), duration=5)
 
     def event_boss_glimpse(self):
-        if "exodus_box_opend" not in self.flags:
+        if self.EXODUS_BOX_OPEND not in self.flags:
             return False
         print_on_screen("(um vulto enorme no fundo da galeria)", position=(0, -0.4), origin=(0,0), duration=5)
         return True

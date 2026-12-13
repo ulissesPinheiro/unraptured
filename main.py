@@ -3,16 +3,18 @@ from ursina.prefabs.first_person_controller import FirstPersonController
 from ursina.shaders import lit_with_shadows_shader
 from models.cockroach import Cockroach
 from models.ursula import Ursula
-from models.ruth_document import RuthDocument
+from models.tattered_document import TatteredDocument
 from models.ammo_pistol import AmmoPistol
 from models.pistol_magazine import PistolMagazine
 from models.exodus_box import ExodusBox
+from models.worn_door import WornDoor
 from game_manager import GameManager
 from ps1_render import PS1Renderer
-from level.zones import Zone
-from level.events import Event
-from level.texts import DOCUMENTS
-from level.ambient_sound import AmbientSound
+from levels.zones import Zone
+from levels.events import Event
+from levels.texts import DOCUMENTS, DIALOGS
+from levels.ambient_sound import AmbientSound
+from levels.key_items import KeyItem 
 
 
 app = Ursina()
@@ -76,7 +78,8 @@ MARKER_TYPES = {
         "Doc_": "Doc",
         "Sound_": "Sound",
         "BossGlimpse": "BossGlimpse",
-        "ExodusBox": "Box"
+        "ExodusBox": "Box",
+        "Door_": "Door"
 } 
 
 markers = {}
@@ -93,6 +96,7 @@ for np in sewer.findAllMatches("**"):
 zones = []
 documents = []
 sounds = []
+doors = []
 
 # loading events and checkpoint
 for kind in ("Event", "Checkpoint"):
@@ -106,12 +110,12 @@ for name, pos, scale in markers.get("Ammo", []):
 # loading documents
 for name, pos, scale in markers.get("Doc", []):
     title, body = DOCUMENTS.get(name, (name, "(Texto ainda não escrito)"))
-    documents.append(RuthDocument(position_ref=pos, title=title, body=body))
+    documents.append(TatteredDocument(position_ref=pos, title=title, body=body))
 
 # exodus box
 for name, pos, scale in markers.get("Box", []):
     title, body = DOCUMENTS.get(name, (name, "(Documento da caixa não definido)"))
-    doc = RuthDocument(position_ref=pos, title=title, body=body)
+    doc = TatteredDocument(position_ref=pos, title=title, body=body)
     doc.y += 0.3 
     documents.append(doc)
     ExodusBox(position_ref=pos, events=event, document=doc)
@@ -119,6 +123,10 @@ for name, pos, scale in markers.get("Box", []):
 # loading sounds
 for name, pos, scale in markers.get("Sound", []):
     sounds.append(AmbientSound(marker=name, position=pos, radius=scale.x))
+
+for name, pos, scale in markers.get("Door", []):
+    heading = sewer.find(f"**/{name}").getH(render)
+    doors.append(WornDoor(position_ref=pos, rotation_y=-heading, key_name=KeyItem.KEY_PROLOG_EXIT, locked_text=DIALOGS.get("Locked")))
 
 sewer.flattenStrong()
 sewer.collider = "mesh"
@@ -200,6 +208,9 @@ def input(key):
 
     if key == "left mouse down":
         player.shoot()
+
+    if key == "i":
+        player.printInvetoryList()
 
     if key == "f1":
         ps1.toggle()

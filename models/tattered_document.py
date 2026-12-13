@@ -4,7 +4,7 @@ import time as pytime
 
 MODEL_RUTH_DOCUMENT="quad"
 
-class RuthDocument(Entity, Document):
+class TatteredDocument(Entity, Document):
     def __init__(self, position_ref, title, body):
         Entity.__init__(
                 self,
@@ -23,7 +23,7 @@ class RuthDocument(Entity, Document):
                 body=body
                 )
 
-        self.y += 0.05
+        self.y += 0.02
         self.collider = BoxCollider(self, center=Vec3(0,0,0), size=Vec3(1.6, 1.6, 0.5))
 
         self.opened_at = 0
@@ -67,5 +67,7 @@ class RuthDocument(Entity, Document):
         return self.reading or pytime.time() - self.closed_at < 0.2
 
     def input(self, key):
+        if not self.reading:
+            return
         if key in ("escape", "e") and pytime.time() - self.opened_at > 0.2:
             self.close_document()

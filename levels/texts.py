@@ -55,3 +55,7 @@ DOCUMENTS = {
         "Minha mão abriu essa fechadura. Eu nunca vi essa caixa na vida.",
    ), 
 }
+
+DIALOGS = {
+    "Locked" : "Está fechado"
+}
