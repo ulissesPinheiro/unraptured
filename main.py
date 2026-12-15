@@ -189,7 +189,6 @@ def respawn():
 game.on_restart = respawn
 
 def input(key):
-    player.key_items.add(KeyItem.KEY_PROLOG_EXIT)
     if player.frozen:
         return
     if key == 'r':
