@@ -17,6 +17,7 @@ class Player():
         self.weapon_melee =  None
         self.inventory = [0] 
         self.dead = False
+        self.frozen = False
 
         self.on_hurt = None
         self.on_death = None

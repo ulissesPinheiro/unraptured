@@ -59,3 +59,10 @@ DOCUMENTS = {
 DIALOGS = {
     "Locked" : "Está fechado"
 }
+
+SYSTEM_MESSAGES = {
+        "EndPrologue" :"Fim do prologo",
+        "PlayerDie" :"Você Morreu",
+        "PressToKeyRestart": "Aperte ENTER para começar"
+        "PressToKeyQuit": "Aperte ENTER para sair"
+        }

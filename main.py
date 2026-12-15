@@ -142,8 +142,18 @@ def save_checkpoint(zone_name):
     checkpoint_h = player.getH(render)
     print_on_screen("Progresso salvo.", position=(0,-0.4), origin=(0,0), duration=2)
 
+def end_prologue():
+    player.frozen = True
+    for sound in sounds:
+        if sound:
+            sound.enabled = False
+            sound.fade_out(duration=2)
+    invoke(game.show_end_screen, delay=1.5)
+
+event.on_end_prologue = end_prologue
+
 def update():
-    if player.dead:
+    if player.dead or player.frozen:
         return
 
     player_actual_pos = player.getPos(render)
@@ -179,6 +189,9 @@ def respawn():
 game.on_restart = respawn
 
 def input(key):
+    player.key_items.add(KeyItem.KEY_PROLOG_EXIT)
+    if player.frozen:
+        return
     if key == 'r':
         player.manual_rack()
 

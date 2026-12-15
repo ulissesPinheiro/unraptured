@@ -10,10 +10,11 @@ class Event():
             "Event_BossGlimpse" : self.event_boss_glimpse,
             "Event_CollapseClues": self.event_collapse_clues,
             "Event_StreetBlocked": self.event_street_blocked,
-            "Event_EndPrologue": self.event_end_prolog,
+            "Event_EndPrologue": self.event_end_prologue,
         }
         self.done = set()
         self.flags = set()
+        self.on_end_prologue = None
 
     def event_radio(self):
         print_on_screen('Radio: "...faltam trinta e um dias para o sétimo ano..."', position=(0, -0.4), origin=(0,0), duration=5)
@@ -35,8 +36,11 @@ class Event():
     def event_street_blocked(self):
         print_on_screen("Não tem como sair ...preciso achar outro caminho", position=(0, -0.4), origin=(0,0), duration=5)
    
-    def event_end_prolog(self):
+    def event_end_prologue(self):
         print_on_screen("Preciso achar a cura.", position=(0, -0.4), origin=(0,0), duration=5)
+        if self.on_end_prologue:
+            self.on_end_prologue()
+        return True
 
     def active(self, name):
         if name in self.done:

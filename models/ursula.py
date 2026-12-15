@@ -26,7 +26,7 @@ class Ursula(FirstPersonController, Player):
        
         # inventory
         self.inventory[0] = 16
-        
+
         # camera bloble
         self.aim_time = 0
         self.sway_speed = 3.0
@@ -38,6 +38,8 @@ class Ursula(FirstPersonController, Player):
             self.weapon_gun_fire.idle()
 
     def update(self):
+        if self.dead or self.frozen:
+            return
         super().update()
         self.aim_time += time.dt
         self.weapon_gun_fire.update()
@@ -65,11 +67,13 @@ class Ursula(FirstPersonController, Player):
         if not gun.can("reload"):
             return
 
+        self.add_item_inventory(slot=0, amount=gun.remove_magazine())
+
         new_mag = PistolMagazine()
         to_load = min(self.inventory[0], new_mag.max_ammo)
         new_mag.add_ammo(amount=to_load)
-        self.remove_item_inventory(slot=0, amount=new_mag.max_ammo)
-        self.add_item_inventory(slot=0, amount=gun.remove_magazine())
+        self.remove_item_inventory(slot=0, amount=to_load)
+
         gun.change_magazine(magazine=new_mag)
 
     def check_chumber(self):
