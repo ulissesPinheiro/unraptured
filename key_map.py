@@ -3,6 +3,7 @@
 
 
 class KeyMap:
+    SLOT_WEAPON = 1
     def __init__(self):
         self.keys = {
             "interact_key": "e"

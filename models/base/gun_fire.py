@@ -38,7 +38,7 @@ class GunFire():
         print(f"Bullet in chumber: {self.has_bullet_chamber()}")
 
     def get_quantity_magazine_bullets(self):
-        return self.magazine.quantity if self.magazine else 0
+        return self.magazine.ammo_quantity if self.magazine else 0
 
     def print_quantity_magazine(self):
-        self.magazine.print_quantity()
+        self.magazine.print_ammo_quantity()

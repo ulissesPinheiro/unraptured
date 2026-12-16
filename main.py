@@ -4,8 +4,10 @@ from ursina.shaders import lit_with_shadows_shader
 from models.cockroach import Cockroach
 from models.ursula import Ursula
 from models.tattered_document import TatteredDocument
-from models.ammo_pistol import AmmoPistol
+from pickups.ammo_pistol_pickup import AmmoPistolPickup
+from pickups.pistol_pickup import PistolPickup
 from models.pistol_magazine import PistolMagazine
+from models.pistol import Pistol
 from models.exodus_box import ExodusBox
 from models.worn_door import WornDoor
 from game_manager import GameManager
@@ -79,7 +81,8 @@ MARKER_TYPES = {
         "Sound_": "Sound",
         "BossGlimpse": "BossGlimpse",
         "ExodusBox": "Box",
-        "Door_": "Door"
+        "Door_": "Door",
+        "Pistol": "Pistol"
 } 
 
 markers = {}
@@ -105,7 +108,7 @@ for kind in ("Event", "Checkpoint"):
 
 # loading ammo
 for name, pos, scale in markers.get("Ammo", []):
-    AmmoPistol(position_ref=pos)
+    AmmoPistolPickup(position_ref=pos)
 
 # loading documents
 for name, pos, scale in markers.get("Doc", []):
@@ -123,6 +126,10 @@ for name, pos, scale in markers.get("Box", []):
 # loading sounds
 for name, pos, scale in markers.get("Sound", []):
     sounds.append(AmbientSound(marker=name, position=pos, radius=scale.x))
+
+#pistol
+for name, pos, scale in markers.get("Pistol", []):
+    PistolPickup(position_ref=pos)
 
 for name, pos, scale in markers.get("Door", []):
     heading = sewer.find(f"**/{name}").getH(render)

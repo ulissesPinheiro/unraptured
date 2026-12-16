@@ -8,7 +8,6 @@ from panda3d.core import AmbientLight as PandaAmbientLight
 
 DAMAGE = 5
 RANGE = 20
-MODEL = "assets/models/makarov.glb"
 FALLBACK_DURATION = 0.3  
 
 
@@ -48,12 +47,13 @@ AIM_STATES = {GunState.AIM_IN, GunState.AIMING, GunState.SHOOTING}
 
 
 class Pistol(GunFire):
-    def __init__(self, magazine):
-        super().__init__(magazine=magazine)
-        self.name = "Makarov"
+    MODEL = "assets/models/makarov.glb"
+    def __init__(self,pistol_magazine):
+        super().__init__(magazine=pistol_magazine)
+        self.name = "Rusty_Pistol"
         self.damage = DAMAGE
 
-        self.actor = Actor(MODEL)
+        self.actor = Actor(self.MODEL)
         self.actor.reparentTo(camera)
         self.actor.setShaderOff(1)
 

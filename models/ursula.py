@@ -3,6 +3,7 @@ from models.base.player import Player
 from ursina.prefabs.first_person_controller import FirstPersonController
 from direct.actor.Actor import Actor
 from models.pistol import Pistol
+from key_map import KeyMap
 from models.pistol_magazine import PistolMagazine
 import time as pytime
 
@@ -20,10 +21,7 @@ class Ursula(FirstPersonController, Player):
         )
         self.camera_pivot.y = 1.6
         Player.__init__(self)
-        pistol_magazine = PistolMagazine()
-        pistol_magazine.add_ammo(amount=8)
-        pistol = Pistol(magazine=pistol_magazine)
-       
+
         # inventory
         self.inventory[0] = 16
 
@@ -32,26 +30,25 @@ class Ursula(FirstPersonController, Player):
         self.sway_speed = 3.0
         self.sway_amount = 0.5
 
-        self.weapon_gun_fire = pistol 
-
-        if self.weapon_gun_fire:
-            self.weapon_gun_fire.idle()
+        self.weapon_gun_fire = None
 
     def update(self):
         if self.dead or self.frozen:
             return
-        super().update()
-        self.aim_time += time.dt
-        self.weapon_gun_fire.update()
 
-        if self.weapon_gun_fire.aim_mode:
-             sway_x = math.sin(self.aim_time * self.sway_speed ) * self.sway_amount 
-             sway_y = math.cos(self.aim_time * self.sway_speed * 0.7) * self.sway_amount 
-            
-             camera.rotation_x += sway_y * time.dt
-             camera.rotation_z += sway_x * time.dt
-        else:
-            camera.y = lerp(camera.y, 0, time.dt * 10)
+        super().update()
+
+        if self.weapon_gun_fire:
+            self.aim_time += time.dt
+            self.weapon_gun_fire.update()
+            if self.weapon_gun_fire.aim_mode:
+                sway_x = math.sin(self.aim_time * self.sway_speed ) * self.sway_amount 
+                sway_y = math.cos(self.aim_time * self.sway_speed * 0.7) * self.sway_amount 
+
+                camera.rotation_x += sway_y * time.dt
+                camera.rotation_z += sway_x * time.dt
+            else:
+                camera.y = lerp(camera.y, 0, time.dt * 10)
 
     def manual_rack(self):
         self.weapon_gun_fire.rack()
@@ -81,6 +78,9 @@ class Ursula(FirstPersonController, Player):
 
     def check_magazine(self):
         self.weapon_gun_fire.check_magazine()
+
+    def equip_weapon(self, weapon):
+        self.weapon_gun_fire = weapon
 
     def aim(self):
         self.weapon_gun_fire.aim()
