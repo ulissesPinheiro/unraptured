@@ -6,6 +6,7 @@ from models.ursula import Ursula
 from models.tattered_document import TatteredDocument
 from pickups.ammo_pistol_pickup import AmmoPistolPickup
 from pickups.pistol_pickup import PistolPickup
+from pickups.document_pickup import DocumentPickup
 from models.pistol_magazine import PistolMagazine
 from models.pistol import Pistol
 from models.exodus_box import ExodusBox
@@ -113,15 +114,16 @@ for name, pos, scale in markers.get("Ammo", []):
 # loading documents
 for name, pos, scale in markers.get("Doc", []):
     title, body = DOCUMENTS.get(name, (name, "(Texto ainda não escrito)"))
-    documents.append(TatteredDocument(position_ref=pos, title=title, body=body))
+    tattered_document = TatteredDocument(title=title, body=body) 
+    DocumentPickup(position_ref=pos,document=tattered_document)
+    documents.append(tattered_document)
 
 # exodus box
 for name, pos, scale in markers.get("Box", []):
     title, body = DOCUMENTS.get(name, (name, "(Documento da caixa não definido)"))
-    doc = TatteredDocument(position_ref=pos, title=title, body=body)
-    doc.y += 0.3 
-    documents.append(doc)
-    ExodusBox(position_ref=pos, events=event, document=doc)
+    tattered_document = TatteredDocument(title=title, body=body)
+    documents.append(tattered_document)
+    ExodusBox(position_ref=pos, events=event, document=tattered_document)
 
 # loading sounds
 for name, pos, scale in markers.get("Sound", []):
