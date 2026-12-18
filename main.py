@@ -191,7 +191,7 @@ def respawn():
     mouse.locked = True
 
     gun = player.weapon_gun_fire
-    in_magazine = gun.magazine.quantity if gun.magazine else 0
+    in_magazine = gun.magazine.ammo_quantity if gun.magazine else 0
 
     total = in_magazine + player.inventory[0]
 
