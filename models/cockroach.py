@@ -3,23 +3,24 @@ from direct.actor.Actor import Actor
 import time as pytime
 
 MODEL = "assets/models/cockroach.glb"
-DISTANCE_SIGH = 3
+DISTANCE_SIGHT = 3
 SPEED = 1
 DAMAGE = 1
-MAX_HP = 1
+MAX_HP = 10 
 
 class Cockroach(Entity):
-    def __init__(self, player_ref, position_ref, model_ref=MODEL):
+    def __init__(self, player_ref, position_ref):
         super().__init__(
-                         player_ref, 
                          position=position_ref,
-                         model_ref=None
                          )
+
+        self.player = player_ref
+
 
         self.actor = Actor(MODEL) 
         self.actor.reparentTo(self)
-        self.player = player_ref
-        self.distance_sigh = DISTANCE_SIGH
+        self.collider = "box" 
+        self.distance_sight = DISTANCE_SIGHT
         self.speed = SPEED
         self.hp = MAX_HP 
         self.attack_damage = DAMAGE
@@ -35,7 +36,7 @@ class Cockroach(Entity):
 
         dist = distance_xz(self.position, self.player.position)
 
-        if dist < self.distance_sigh and dist >= 1.0:
+        if dist < self.distance_sight and dist >= 1.0:
             self.look_at_2d(self.player.position, axis='y')
             self.position += self.forward * self.speed * time.dt
             
@@ -44,7 +45,7 @@ class Cockroach(Entity):
                     self.actor.loop('walk')
                 except:
                     pass
-            elif dist > self.distance_sigh:
+            elif dist > self.distance_sight:
                 if self.actor.getCurrentAnim() != 'idle':
                     try:
                         self.actor.loop('idle')
@@ -65,6 +66,4 @@ class Cockroach(Entity):
                 pass
 
             self.collider = None
-            destroy(self, delay=5.0)
-
 

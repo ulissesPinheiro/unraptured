@@ -6,7 +6,7 @@ from models.base.gun_fire import GunFire
 from panda3d.core import AmbientLight as PandaAmbientLight
 
 
-DAMAGE = 5
+DAMAGE = 5 
 RANGE = 20
 FALLBACK_DURATION = 0.3  
 

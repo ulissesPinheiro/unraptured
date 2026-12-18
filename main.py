@@ -101,6 +101,7 @@ zones = []
 documents = []
 sounds = []
 doors = []
+enemies = []
 
 # loading events and checkpoint
 for kind in ("Event", "Checkpoint"):
@@ -133,9 +134,14 @@ for name, pos, scale in markers.get("Sound", []):
 for name, pos, scale in markers.get("Pistol", []):
     PistolPickup(position_ref=pos)
 
+# door
 for name, pos, scale in markers.get("Door", []):
     heading = sewer.find(f"**/{name}").getH(render)
     doors.append(WornDoor(position_ref=pos, rotation_y=-heading, key_name=KeyItem.KEY_PROLOG_EXIT, locked_text=DIALOGS.get("Locked")))
+
+# enemy
+for name, pos, scale in markers.get("Roach", []):
+    enemies.append(Cockroach(player, position_ref=pos))
 
 sewer.flattenStrong()
 sewer.collider = "mesh"
